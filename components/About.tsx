@@ -1,66 +1,53 @@
-const ADVANTAGES = [
-  {
-    icon: '🔍',
-    title: 'Глибокий аналіз',
-    desc: 'Ретельно вивчаємо кожну ситуацію перед початком роботи.',
-  },
-  {
-    icon: '✅',
-    title: 'Чесна оцінка',
-    desc: 'Говоримо правду про шанси, без порожніх обіцянок.',
-  },
-  {
-    icon: '🎯',
-    title: 'Індивідуальна стратегія',
-    desc: 'Підхід та документи — під конкретний профіль клієнта.',
-  },
-  {
-    icon: '📋',
-    title: 'Доказова база',
-    desc: 'Кожна заявка підкріплена максимально переконливими документами.',
-  },
-  {
-    icon: '🤝',
-    title: 'Безперервна підтримка',
-    desc: "На зв'язку від початку до отримання позитивного рішення.",
-  },
-  {
-    icon: '📊',
-    title: 'Реалістична оцінка',
-    desc: 'Ніяких маніпуляцій — тільки прозорий прогноз результату.',
-  },
+const BADGES = [
+  { text: '8+ років досвіду' },
+  { text: '600+ віз щороку', highlight: true },
+  { text: 'Працюємо зі складними кейсами' },
 ];
 
 export default function About() {
   return (
-    <section id="about" className="py-20 bg-[#f4f6fb]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 grid md:grid-cols-2 gap-16 items-center">
-        <div>
-          <span className="text-[#c9a84c] font-semibold text-sm uppercase tracking-widest">Про нас</span>
-          <h2 className="text-3xl sm:text-4xl font-bold text-[#0a1628] mt-2 mb-6">
-            Ми — команда, яка відкриває двері
-          </h2>
-          <p className="text-[#8892a4] leading-relaxed mb-6">
-            Open Visa — це команда сертифікованих візових спеціалістів з
-            8-річним досвідом. Ми супроводжуємо клієнтів від першого запитання
-            до отримання візи, беручи на себе всі складнощі процесу.
+    <section id="about" className="py-20 bg-white">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6">
+        <h2 className="text-3xl sm:text-4xl font-bold text-[#1a3057] mb-10">Про нас</h2>
+
+        {/* Team photo placeholder */}
+        <div className="w-full rounded-2xl overflow-hidden mb-10 bg-[#f5f7fa] aspect-[16/7] flex items-center justify-center border border-gray-100">
+          <div className="text-center text-gray-300">
+            <div className="text-6xl mb-3">📷</div>
+            <p className="text-sm">Фото команди</p>
+          </div>
+        </div>
+
+        <div className="max-w-3xl space-y-4 text-gray-600 leading-relaxed mb-10">
+          <p>
+            <strong className="text-[#1a3057]">OPEN VISA</strong> — команда візових спеціалістів, яка допомагає отримувати візи <strong>без стресу, хаосу та зайвих ризиків.</strong>
           </p>
-          <p className="text-[#8892a4] leading-relaxed">
-            За роки роботи ми допомогли понад 4 800 клієнтам реалізувати їхні
-            плани — навчання, подорожі, бізнес та переїзд. Рівень схвалення
-            наших заявок — 95%.
+          <p>
+            Ми не просто заповнюємо анкети — ми <strong>детально аналізуємо вашу ситуацію</strong>, оцінюємо шанси, будуємо правильну стратегію подачі та супроводжуємо вас на кожному етапі.
+          </p>
+          <p>
+            Працюємо з туристичними, гостьовими, бізнес, студентськими та робочими <strong>візами у США, Канаду, Велику Британію та інші країни.</strong>
+          </p>
+          <p>
+            За роки роботи ми супроводили <strong>сотні різних кейсів</strong> — від стандартних подач до складних ситуацій після відмов.
+          </p>
+          <p>
+            Наша задача — чесно оцінити ваші шанси, підготувати сильну подачу та зробити все, щоб ви почували себе впевнено на кожному етапі оформлення візи.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          {ADVANTAGES.map((a) => (
+        {/* Badges */}
+        <div className="flex flex-wrap gap-3">
+          {BADGES.map((b) => (
             <div
-              key={a.title}
-              className="bg-white rounded-2xl p-5 shadow-sm border border-gray-100 hover:shadow-md transition-shadow"
+              key={b.text}
+              className={`px-5 py-2.5 rounded-md text-sm font-semibold ${
+                b.highlight
+                  ? 'bg-[#1a3057] text-white'
+                  : 'border border-gray-200 text-[#1a3057]'
+              }`}
             >
-              <div className="text-2xl mb-3">{a.icon}</div>
-              <h3 className="font-bold text-[#0a1628] mb-1">{a.title}</h3>
-              <p className="text-[#8892a4] text-sm leading-relaxed">{a.desc}</p>
+              {b.text}
             </div>
           ))}
         </div>

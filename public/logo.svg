@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 120" fill="none">
+  <!-- Gold swoosh arc -->
+  <path d="M18 95 C10 55, 30 20, 75 12" stroke="#c9870a" stroke-width="18" stroke-linecap="round" fill="none"/>
+  <!-- Airplane body (navy) -->
+  <g transform="translate(62,8) rotate(-35)">
+    <ellipse cx="0" cy="0" rx="22" ry="7" fill="#1a3057"/>
+    <polygon points="-8,-7 14,-7 20,0 14,7 -8,7" fill="#1a3057"/>
+    <polygon points="-14,-7 -4,-18 4,-18 -2,-7" fill="#1a3057"/>
+    <polygon points="-16,7 -8,16 -2,16 -4,7" fill="#1a3057"/>
+    <polygon points="10,-7 18,-12 22,-10 18,-7" fill="#1a3057"/>
+  </g>
+  <!-- OPEN VISA text -->
+  <text x="88" y="78" font-family="Georgia, 'Times New Roman', serif" font-size="42" font-weight="700" fill="#1a3057" letter-spacing="2">OPEN VISA</text>
+</svg>

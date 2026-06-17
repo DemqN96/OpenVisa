@@ -22,26 +22,26 @@ export default function Home() {
       <main>
         <Hero onConsult={openModal} />
         <Stats />
-        <Services onConsult={openModal} />
-        <Countries />
-        <Process />
-        <Testimonials />
+        <Countries onConsult={openModal} />
         <About />
+        <Testimonials />
+        <Services onConsult={openModal} />
+        <Process />
 
-        {/* Inline CTA section */}
-        <section className="py-20 bg-[#c9a84c]">
-          <div className="max-w-3xl mx-auto px-4 sm:px-6 text-center">
-            <h2 className="text-3xl sm:text-4xl font-bold text-[#0a1628] mb-4">
+        {/* Bottom CTA */}
+        <section className="py-16 bg-white border-t border-gray-100">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 text-center">
+            <h2 className="text-3xl sm:text-4xl font-bold text-[#1a3057] mb-4">
               Готові відкрити свою візу?
             </h2>
-            <p className="text-[#0a1628]/70 mb-8 text-lg">
+            <p className="text-gray-500 mb-8">
               Залиште заявку — перша консультація безкоштовна.
             </p>
             <button
               onClick={openModal}
-              className="bg-[#0a1628] hover:bg-[#112240] text-white font-bold px-10 py-4 rounded-full text-base transition-colors shadow-lg"
+              className="bg-[#c9870a] hover:bg-[#e09f1a] text-white font-bold px-10 py-4 rounded-md text-base transition-colors"
             >
-              Отримати консультацію
+              Отримати безкоштовну консультацію
             </button>
           </div>
         </section>

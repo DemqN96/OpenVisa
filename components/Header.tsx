@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import Image from 'next/image';
 
 interface HeaderProps {
   onConsult: () => void;
@@ -27,23 +28,21 @@ export default function Header({ onConsult }: HeaderProps) {
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled ? 'bg-[#0a1628]/95 backdrop-blur-md shadow-lg' : 'bg-transparent'
+        scrolled ? 'bg-white/95 backdrop-blur-md shadow-sm' : 'bg-white'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
-        <a href="#" className="flex items-center gap-2">
-          <span className="text-2xl font-bold text-white">
-            Open<span className="text-[#c9a84c]">Visa</span>
-          </span>
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between">
+        <a href="#" className="flex-shrink-0">
+          <Image src="/logo.svg" alt="Open Visa" width={160} height={48} priority />
         </a>
 
         {/* Desktop nav */}
-        <nav className="hidden md:flex items-center gap-8">
+        <nav className="hidden md:flex items-center gap-7">
           {NAV.map((item) => (
             <a
               key={item.href}
               href={item.href}
-              className="text-white/80 hover:text-[#c9a84c] text-sm font-medium transition-colors"
+              className="text-[#1a3057] hover:text-[#c9870a] text-sm font-medium transition-colors"
             >
               {item.label}
             </a>
@@ -52,39 +51,46 @@ export default function Header({ onConsult }: HeaderProps) {
 
         <button
           onClick={onConsult}
-          className="hidden md:inline-flex items-center gap-2 bg-[#c9a84c] hover:bg-[#e2c47e] text-[#0a1628] font-semibold text-sm px-5 py-2.5 rounded-full transition-colors"
+          className="hidden md:inline-flex bg-[#c9870a] hover:bg-[#e09f1a] text-white font-semibold text-sm px-5 py-2.5 rounded-md transition-colors"
         >
           Отримати консультацію
         </button>
 
         {/* Mobile burger */}
         <button
-          className="md:hidden text-white p-2"
+          className="md:hidden p-2 text-[#1a3057]"
           onClick={() => setMenuOpen(!menuOpen)}
           aria-label="Меню"
         >
-          <div className="w-6 h-0.5 bg-white mb-1.5 transition-all" />
-          <div className="w-6 h-0.5 bg-white mb-1.5" />
-          <div className="w-6 h-0.5 bg-white" />
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            {menuOpen ? (
+              <path d="M6 18L18 6M6 6l12 12" />
+            ) : (
+              <>
+                <line x1="3" y1="6" x2="21" y2="6" />
+                <line x1="3" y1="12" x2="21" y2="12" />
+                <line x1="3" y1="18" x2="21" y2="18" />
+              </>
+            )}
+          </svg>
         </button>
       </div>
 
-      {/* Mobile menu */}
       {menuOpen && (
-        <div className="md:hidden bg-[#0a1628] border-t border-white/10 px-4 py-4 flex flex-col gap-4">
+        <div className="md:hidden bg-white border-t border-gray-100 px-4 py-4 flex flex-col gap-4">
           {NAV.map((item) => (
             <a
               key={item.href}
               href={item.href}
               onClick={() => setMenuOpen(false)}
-              className="text-white/80 hover:text-[#c9a84c] font-medium transition-colors"
+              className="text-[#1a3057] font-medium py-1"
             >
               {item.label}
             </a>
           ))}
           <button
             onClick={() => { setMenuOpen(false); onConsult(); }}
-            className="bg-[#c9a84c] text-[#0a1628] font-semibold px-5 py-2.5 rounded-full"
+            className="bg-[#c9870a] text-white font-semibold px-5 py-3 rounded-md mt-2"
           >
             Отримати консультацію
           </button>
